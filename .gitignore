@@ -1,0 +1,26 @@
+/reference/
+.venv/
+.pio-core/
+.pio/
+backups/
+firmware-images/*.bin
+tools/emulator/
+build-logs/
+*.pem
+*.key
+.env
+_old/
+build-output/
+__pycache__/
+bridge/data/
+bridge/_livetest/
+bridge/_otherca/
+bridge/.venv/
+.pytest_cache/
+tools/tlstest/obj/
+tools/tlstest/tlstest
+tools/tlstest/*.pem
+
+# only for one machine or one reader
+/private/
+/tools/wait_build.sh

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Pillow finds libfribidi here; without it Hindi, Telugu and the like come out unjoined.
+export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib:/usr/lib
+HERE=$(cd "$(dirname "$0")" && pwd -P)
+export PYTHONPATH="$HERE"
+exec "$HERE/.venv/bin/python" -m pocketos_bridge "$@"
