@@ -9,15 +9,15 @@ from . import files
 
 PANEL = (800, 480)
 BYTES = PANEL[0] * PANEL[1] // 8
-SIZES = {"medium": 44, "large": 60, "huge": 80}
+SIZES = {"small": 34, "medium": 44, "large": 60, "huge": 80}
 # How the reader stands, and the turn that brings the drawn page onto its panel.
 TURNS = {"upright": 90, "sideways": 0, "upside-down": 270, "other-side": 180}
 # "A few words at a time": each page holds several bands, and the reader shows one band at a time in the middle.
-FEW = {"medium": 56, "large": 72, "huge": 92}
+FEW = {"small": 48, "medium": 56, "large": 72, "huge": 92}
 BANDS = {False: 4, True: 3}         # upright 200 pixels each, sideways 160
 FEW_WORDS = 3
 MAX_PAGES = 100         # they all sit in the reader's memory, 48 KB each
-SIDE, FOOT = 22, 40
+SIDE, FOOT = 14, 30       # edges kept thin, so a page holds as many words as it can
 LATIN = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 # First and last letter of a script, and the bold font that joins it. Each also holds Latin letters.
 JOINED = ((0x900, 0x97F, "Kohinoor.ttc"), (0x980, 0x9FF, "KohinoorBangla.ttc"), (0xC00, 0xC7F, "KohinoorTelugu.ttc"))
@@ -65,7 +65,7 @@ def _wrap(paragraph: str, font, width: int) -> list:
 
 @functools.lru_cache(maxsize=8)
 def _layout(path: Path, mtime_ns: int, size: str, wide: bool) -> tuple:
-    """Pages of lines. A page ends with a sentence where it can, so a turn never cuts a thought near the bottom."""
+    """Pages of lines, each filled to the bottom."""
     text = text_of(path)
     font = _font(text, size)
     width, height = PANEL if wide else PANEL[::-1]
@@ -76,9 +76,8 @@ def _layout(path: Path, mtime_ns: int, size: str, wide: bool) -> tuple:
         lines += _wrap(p, font, width - 2 * SIDE)
     for line in lines:
         if len(page) == room:
-            cut = next((i for i in range(room, room - max(1, room // 3) - 1, -1) if re.search(r"[.?!।][\"'”’)]?$", page[i - 1])), room)
-            pages.append(page[:cut])
-            page = page[cut:]
+            pages.append(page)
+            page = []
         page.append(line)
     if page:
         pages.append(page)
@@ -88,7 +87,7 @@ def _layout(path: Path, mtime_ns: int, size: str, wide: bool) -> tuple:
 
 
 def _step(size: str) -> int:
-    return round(SIZES[size] * 1.22)
+    return round(SIZES[size] * 1.14)
 
 
 @functools.lru_cache(maxsize=8)
@@ -180,7 +179,7 @@ def picture(path: Path, size: str, stand: str, mirror: bool, number: int, few: b
     bold = max(1, SIZES[size] // 40) if font.path == EVERY_SCRIPT else 0       # that font has no bold of its own
     for i, line in enumerate(every[number]):
         d.text((SIDE, SIDE // 2 + i * _step(size) + round(SIZES[size] * 0.92)), line, font=font, fill=0, anchor="ls", stroke_width=bold, stroke_fill=0)
-    d.text((img.width - SIDE, img.height - 10), f"{number + 1} of {len(every)}", font=ImageFont.truetype(LATIN, 22), fill=0, anchor="rs")
+    d.text((img.width - SIDE, img.height - 8), f"{number + 1} of {len(every)}", font=ImageFont.truetype(LATIN, 20), fill=0, anchor="rs")
     return _panel(img, stand, mirror)
 
 

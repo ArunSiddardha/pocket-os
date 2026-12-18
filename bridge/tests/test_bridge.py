@@ -890,7 +890,7 @@ def test_prompter_lines_and_few_words(env):
     fid = env.get("/v1/prompter").json()["items"][0]["id"]
     for stand in prompter.TURNS:
         got = env.get(f"/v1/prompter/{fid}?stand={stand}").json()
-        assert [len(p) for p in got["parts"]] and got["step"] == 73 and all(p and min(p) > 0 for p in got["parts"])
+        assert [len(p) for p in got["parts"]] and got["step"] == round(60 * 1.14) and all(p and min(p) > 0 for p in got["parts"])
         for size in prompter.SIZES:
             q = f"?style=few&size={size}&stand={stand}"
             got = env.get(f"/v1/prompter/{fid}{q}").json()
@@ -971,3 +971,12 @@ def test_the_example_integration_works(env, monkeypatch):
     (folder / "countdown.py").write_text(example.read_text())
     pair(env)
     assert "COUNTING DOWN" in env.get("/v1/briefing").json()["text"]
+
+
+def test_prompter_pages_are_full(env, tmp_path):
+    from pocketos_bridge import prompter
+    f = tmp_path / "s.md"
+    f.write_text("One short sentence here. " * 150)
+    for size in prompter.SIZES:
+        every = prompter.pages(f, size, "upright")
+        assert len({len(p) for p in every[:-1]}) == 1, size       # every page but the last is filled to the same line
