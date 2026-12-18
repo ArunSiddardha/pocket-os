@@ -10,7 +10,7 @@ Firmware that turns an Xteink X4 Pro e-reader into a small terminal for your Mac
 
 - **Claude:** read your Claude Code chats and see which one is waiting for you.
 - **Spotify:** play, pause, skip, pick a song from the queue or a playlist, see the cover and choose the device that plays.
-- **Teleprompter:** runs a script page by page, line by line or a few words at a time. It can be mirrored for glass.
+- **Teleprompter:** a script page by page, line by line or a few words at a time. It moves on by itself at your speed, or each time you tap. It can be mirrored for glass.
 - **Files:** put a file in a folder on the Mac, then tap it on the reader to copy it.
 - **Tasks and notes:** they also work offline and sync at the next connection.
 - **Alerts:** a new file, a finished chat or a new version, while the reader is awake.
