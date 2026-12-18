@@ -1,6 +1,6 @@
 # Test results
 
-As of 18 December 2026, version 0.1.11. One reader has been used: an X4 Pro with a UC8279 display controller.
+As of 18 December 2026, version 0.1.12. One reader has been used: an X4 Pro with a UC8279 display controller.
 
 ## Seen on the reader
 
@@ -13,7 +13,7 @@ As of 18 December 2026, version 0.1.11. One reader has been used: an X4 Pro with
 
 The simulator is the same app code compiled for the Mac, with stand-ins for the screen, touch and Wi-Fi.
 
-- Versions 0.1.8 to 0.1.11: the teleprompter's line by line and few-words modes, moving on with a tap, and the bar that shows the page's time
+- Versions 0.1.8 to 0.1.12: the teleprompter's line by line and few-words modes, moving on with a tap, and the bar that shows the page's time
 - Choosing the Spotify device
 - Access from outside. The server side was checked over its public address, and the reader's TLS library, built for the Mac, accepts its certificate and refuses wrong ones
 - Reading chats without a Hub
